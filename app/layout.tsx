@@ -1,13 +1,13 @@
 import Navbar from "@/components/navbar";
+import FloatingControls from "@/components/floating-controls";
 import "./globals.css";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import ActiveSectionContextProvider from "@/context/active-section-context";
-
-const inter = Inter({ subsets: ["latin"] });
+import LanguageContextProvider from "@/context/language-context";
+import ThemeContextProvider from "@/context/theme-context";
 
 export const metadata: Metadata = {
-  title: "Nittcha",
+  title: "Nittcha | Portfolio",
   description: "This is my portfolio website",
 };
 
@@ -17,12 +17,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="!scroll-smooth">
-      <body>
-        <ActiveSectionContextProvider>
-          <Navbar />
-          {children}
-        </ActiveSectionContextProvider>
+    <html lang="th" className="!scroll-smooth">
+      <body className="bg-white text-gray-950 dark:bg-gray-950 dark:text-gray-50 transition-colors duration-300">
+        <ThemeContextProvider>
+          <LanguageContextProvider>
+            <ActiveSectionContextProvider>
+              <Navbar />
+              {children}
+              <FloatingControls />
+            </ActiveSectionContextProvider>
+          </LanguageContextProvider>
+        </ThemeContextProvider>
       </body>
     </html>
   );
