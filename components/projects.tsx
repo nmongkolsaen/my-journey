@@ -15,7 +15,7 @@ export default function Projects() {
     <section
       ref={ref}
       id="projects"
-      className="scroll-mt-28 container mx-auto px-4 pb-28 pt-8 max-w-5xl"
+      className="scroll-mt-28 container mx-auto px-4 pb-16 pt-12 max-w-5xl"
     >
       <SectionHeading>{sectionHeadings.projects[language]}</SectionHeading>
 

@@ -1,3 +1,4 @@
+import { type StaticImageData } from "next/image";
 import majukImg from "@/public/assets/majuk.jpg";
 import campImg from "@/public/assets/camp.jpg";
 import nucleusImg from "@/public/assets/nucleus.jpg";
@@ -27,20 +28,20 @@ export const links = [
     hash: "#about",
   },
   {
-    name: "Activity",
-    label: {
-      th: "กิจกรรม",
-      en: "Activity",
-    },
-    hash: "#activity",
-  },
-  {
     name: "Projects",
     label: {
       th: "ผลงาน",
       en: "Projects",
     },
     hash: "#projects",
+  },
+  {
+    name: "Activity",
+    label: {
+      th: "กิจกรรม",
+      en: "Activity",
+    },
+    hash: "#activity",
   },
 ] as const;
 
@@ -87,8 +88,16 @@ export const sectionHeadings = {
     en: "My Activity",
   },
   projects: {
-    th: "ผลงานของฉัน",
-    en: "My Projects",
+    th: "ผลงานและประสบการณ์",
+    en: "Work & Projects",
+  },
+  workSubheading: {
+    th: "ประสบการณ์ทำงาน",
+    en: "Work Experience",
+  },
+  projectsSubheading: {
+    th: "โปรเจกต์",
+    en: "Projects",
   },
 } as const;
 
