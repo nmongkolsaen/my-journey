@@ -16,12 +16,13 @@ const Intro = () => {
   const mountainY = useTransform(scrollY, [0, 1200], [-50, 0]);
   const roadY = useTransform(scrollY, [0, 1000], [0, 150]);
   const textY = useTransform(scrollY, [0, 1000], [0, 900]);
+  const textScale = useTransform(scrollY, [0, 1000], [1, 1.12]);
 
   const { ref } = useSectionInView("Home", 0.5);
 
   return (
     <div ref={ref} id="home" className="scroll-mt-[100rem]">
-      <section className="relative w-full h-screen overflow-hidden flex justify-center items-center">
+      <section className="relative w-full h-screen overflow-hidden flex items-start justify-center pt-[24vh] sm:pt-[26vh]">
         {/* BACKGROUND */}
         <motion.div
           style={{ y: bgY }}
@@ -66,7 +67,7 @@ const Intro = () => {
 
         {/* TEXT (positioned between mountain and road so it tucks behind the road on scroll) */}
         <motion.p
-          style={{ y: textY }}
+          style={{ y: textY, scale: textScale }}
           className="relative px-4 text-center text-white font-serif text-6xl sm:text-7xl md:text-8xl lg:text-9xl"
         >
           {introData.title[language]}

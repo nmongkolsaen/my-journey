@@ -37,7 +37,7 @@ const skillGroups = [
 		id: "technical",
 		title: { th: "ทักษะทางเทคนิค", en: "Technical Skills" },
 		accent: "#818CF8",
-		glow: "rgba(129, 140, 248, 0.22)",
+		glow: "rgba(129,140,248, 0.22)",
 		skills: [
 			"SQL Server",
 			"ClickHouse",
@@ -118,7 +118,7 @@ function SkillCard({
 				damping: 22,
 				delay: index * 0.13,
 			}}
-			className="group/card relative isolate overflow-hidden rounded-3xl border border-white/15 bg-white/[0.07] p-7 backdrop-blur-xl"
+			className="group/card relative isolate overflow-hidden rounded-3xl border border-white/20 bg-slate-950/35 p-7 shadow-2xl backdrop-blur-md"
 		>
 			<div
 				aria-hidden="true"
@@ -138,10 +138,7 @@ function SkillCard({
 				}}
 			/>
 
-			<h3
-				className="mb-6 font-serif text-2xl font-semibold"
-				style={{ color: group.accent }}
-			>
+			<h3 className="mb-6 font-serif text-2xl font-semibold text-[#fcfbe8]">
 				{group.title[language]}
 			</h3>
 
@@ -163,11 +160,13 @@ function SkillCard({
 							delay: index * 0.13 + skillIndex * 0.055,
 						}}
 						whileHover={reduceMotion ? undefined : { y: -4, scale: 1.025 }}
-						className="group/pill relative overflow-hidden rounded-full border px-3 py-2 text-sm leading-5 text-white/90 transition-shadow duration-300"
-						style={{
-							borderColor: `${group.accent}55`,
-							boxShadow: `0 0 0 ${group.glow}`,
-						}}
+						className={`group/pill relative overflow-hidden rounded-full border bg-slate-900/50 px-3 py-2 text-sm leading-5 text-[#fcfbe8] backdrop-blur-sm transition-shadow duration-300 ${
+							group.id === "strategy"
+								? "border-[#F59E0B]/80 shadow-[0_0_12px_rgba(245,158,11,0.35)] hover:shadow-[0_0_18px_rgba(245,158,11,0.6)]"
+								: group.id === "data"
+									? "border-[#38BDF8]/80 shadow-[0_0_12px_rgba(56,189,248,0.4)] hover:shadow-[0_0_18px_rgba(56,189,248,0.65)]"
+									: "border-[#818CF8]/80 shadow-[0_0_12px_rgba(129,140,248,0.4)] hover:shadow-[0_0_18px_rgba(129,140,248,0.65)]"
+						}`}
 					>
 						<span
 							aria-hidden="true"
@@ -220,12 +219,11 @@ export default function Skills() {
 					fill
 					priority={false}
 					sizes="100vw"
-					className="object-cover blur-lg"
+					className="object-cover blur-[3px]"
 				/>
 			</motion.div>
 
-			<div className="pointer-events-none absolute inset-0 z-[-3] bg-gradient-to-b from-[#060B14]/75 via-[#0B172A]/65 to-[#050811]/90" />
-			<div className="pointer-events-none absolute inset-x-0 top-0 z-[-2] h-44 bg-gradient-to-b from-white via-white/70 to-transparent blur-2xl dark:from-[#0B1120] dark:via-[#0B1120]/75 dark:to-transparent" />
+			<div className="pointer-events-none absolute inset-0 z-[-3] bg-gradient-to-b from-[#060B14]/45 via-[#09111E]/35 to-[#050811]/65" />
 
 			<motion.h2
 				initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }}
@@ -245,41 +243,28 @@ export default function Skills() {
 				))}
 			</div>
 
-			<motion.footer
-				initial={{ opacity: 0, y: reduceMotion ? 0 : 20 }}
-				whileInView={{ opacity: 1, y: 0 }}
-				viewport={{ once: true, amount: 0.4 }}
-				transition={{ duration: 0.6, delay: 0.18 }}
-				className="mx-auto mt-14 flex max-w-xl flex-col items-center text-center"
-			>
-				<div className="flex flex-wrap justify-center gap-3 rounded-3xl border border-white/15 bg-white/[0.07] p-3 backdrop-blur-xl">
-					<motion.a
-						href="https://www.facebook.com/nittcha.mongkolsaen.2025"
-						target="_blank"
-						rel="noopener noreferrer"
-						whileHover={reduceMotion ? undefined : { y: -3, scale: 1.035 }}
-						className="flex min-h-12 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 text-sm font-semibold text-white transition-shadow duration-300 hover:shadow-[0_0_24px_rgba(56,189,248,0.28)]"
-					>
-						<FacebookIcon />
-						Facebook
-					</motion.a>
-					<motion.a
-						href="https://github.com/Nittcha"
-						target="_blank"
-						rel="noopener noreferrer"
-						whileHover={reduceMotion ? undefined : { y: -3, scale: 1.035 }}
-						className="flex min-h-12 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 text-sm font-semibold text-white transition-shadow duration-300 hover:shadow-[0_0_24px_rgba(129,140,248,0.28)]"
-					>
-						<GitHubIcon />
-						GitHub
-					</motion.a>
-				</div>
-				<p className="mt-6 max-w-xl text-sm leading-6 text-white/75 sm:text-base">
-					{language === "th"
-						? "พร้อมร่วมงานและแลกเปลี่ยนด้าน Data Analytics, BI และ AI"
-						: "Open to Data Analytics, BI & AI opportunities"}
-				</p>
-			</motion.footer>
+			<div className="mt-10 flex items-center justify-center gap-4">
+				<motion.a
+					href="https://www.facebook.com/nittcha.mongkolsaen.2025"
+					target="_blank"
+					rel="noopener noreferrer"
+					whileHover={reduceMotion ? undefined : { y: -3, scale: 1.035 }}
+					className="flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-7 py-3 font-medium text-white shadow-[0_0_20px_rgba(255,255,255,0.15)] backdrop-blur-md transition-all hover:bg-white/25"
+				>
+					<FacebookIcon />
+					Facebook
+				</motion.a>
+				<motion.a
+					href="https://github.com/Nittcha"
+					target="_blank"
+					rel="noopener noreferrer"
+					whileHover={reduceMotion ? undefined : { y: -3, scale: 1.035 }}
+					className="flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-7 py-3 font-medium text-white shadow-[0_0_20px_rgba(255,255,255,0.15)] backdrop-blur-md transition-all hover:bg-white/25"
+				>
+					<GitHubIcon />
+					GitHub
+				</motion.a>
+			</div>
 		</section>
 	);
 }

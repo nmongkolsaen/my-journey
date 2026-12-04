@@ -11,6 +11,8 @@ import sutMisImg from "@/public/assets/sut-mis.jpeg";
 import executiveImg from "@/public/assets/Executive.png";
 import candlestickImg from "@/public/assets/candlestick.png";
 import capacitatedImg from "@/public/assets/capacitated.png";
+import tedImg from "@/public/assets/ted.png";
+import ubiImg from "@/public/assets/ubi.jpg";
 
 export const links = [
   {
@@ -112,6 +114,36 @@ export const sectionHeadings = {
 } as const;
 
 export const activityData = [
+  {
+    title: {
+      th: "TED Youth Startup (IDEA Program)",
+      en: "TED Youth Startup (IDEA Program)",
+    },
+    badge: {
+      th: "หัวหน้าทีม (Team Leader) · 2026",
+      en: "Team Leader · 2026",
+    },
+    description: {
+      th: "ได้รับทุนสนับสนุนขั้นแนวคิด (Ideation Funding) สำหรับสตาร์ทอัพเครื่องกรองน้ำ โดยพัฒนาแผนธุรกิจ (BMC) วิเคราะห์ตลาดและ SWOT พร้อมกำหนด KPI เพื่อขับเคลื่อนเป้าหมายทางธุรกิจ",
+      en: "Secured ideation funding for a water filtration startup by developing the BMC, conducting market/SWOT analyses, and defining KPIs to drive business milestones.",
+    },
+    imageUrl: tedImg,
+  },
+  {
+    title: {
+      th: "UBI Business Contest",
+      en: "UBI Business Contest",
+    },
+    badge: {
+      th: "นักกลยุทธ์ธุรกิจ (Business Strategist) · 2025",
+      en: "Business Strategist · 2025",
+    },
+    description: {
+      th: 'รางวัลรองชนะเลิศอันดับ 2: นำเสนอ "ACC One" โซลูชันโดรน AI สำหรับตรวจสอบอาคารและอากาศยาน พร้อมออกแบบแผนธุรกิจ (BMC) ที่ขยายผลได้ โดยเน้นการลดต้นทุน ความปลอดภัย และความแม่นยำในการปฏิบัติงาน',
+      en: '2nd Runner-Up: Pitched "ACC One," an AI drone solution for building and aircraft inspection. Strategy Design: Created a scalable BMC emphasizing cost reduction, safety, and operational accuracy.',
+    },
+    imageUrl: ubiImg,
+  },
   {
     title: {
       th: "Majukcloud",

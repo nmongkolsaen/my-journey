@@ -17,8 +17,7 @@ export default function About() {
       id="about"
       className="relative scroll-mt-20 flex min-h-screen items-center"
     >
-      <div className="relative min-h-screen w-full bg-[#1b4275] px-8 py-16 md:py-20 flex items-center transition-colors duration-300 dark:bg-gray-900">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-40 bg-gradient-to-b from-transparent to-[#d8ebf1] blur-2xl dark:to-gray-800" />
+      <div className="relative min-h-screen w-full bg-[#1A3D6E] px-8 pt-16 pb-12 flex items-center transition-colors duration-300 md:pt-20 md:pb-12 dark:bg-[#0B1120]">
         <div className="flex flex-col md:flex-row justify-between items-center container mx-auto">
           {/* IMAGE */}
           <div className="md:w-1/2 p-8 md:p-16 flex justify-center">

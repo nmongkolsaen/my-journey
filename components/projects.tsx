@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { useInView } from "react-intersection-observer";
 import Image from "next/image";
 import {
   AnimatePresence,
@@ -53,13 +54,16 @@ function hasKnownPeriod(period: string) {
 
 function TypewriterHeading({ text, reduceMotion }: { text: string; reduceMotion: boolean | null }) {
   const [typedText, setTypedText] = useState("");
-  const [isInView, setIsInView] = useState(false);
+  const { ref: inViewRef, inView } = useInView({ threshold: 0.3, triggerOnce: false });
 
   useEffect(() => {
-    if (!isInView) return;
-
     let cancelled = false;
     let typingTimer: ReturnType<typeof setInterval> | undefined;
+
+    if (!inView) {
+      setTypedText("");
+      return;
+    }
 
     setTypedText("");
 
@@ -79,7 +83,7 @@ function TypewriterHeading({ text, reduceMotion }: { text: string; reduceMotion:
         if (nextIndex >= text.length && typingTimer) {
           clearInterval(typingTimer);
         }
-      }, 80);
+      }, 75);
     }, 120);
 
     return () => {
@@ -87,17 +91,15 @@ function TypewriterHeading({ text, reduceMotion }: { text: string; reduceMotion:
       clearTimeout(startTimer);
       if (typingTimer) clearInterval(typingTimer);
     };
-  }, [text, isInView, reduceMotion]);
+  }, [text, inView, reduceMotion]);
 
   return (
     <motion.h2
-      whileInView={{ opacity: 1 }}
+      ref={inViewRef}
       initial={{ opacity: 1 }}
-      onViewportEnter={() => setIsInView(true)}
-      viewport={{ once: true, amount: 0.25 }}
       aria-label={text}
       aria-live="polite"
-      className="absolute left-1/2 top-7 z-10 min-h-[1.2em] -translate-x-1/2 whitespace-nowrap px-4 text-center font-serif text-4xl leading-tight text-[#000000] sm:top-9 sm:text-5xl md:text-6xl"
+      className="absolute left-1/2 top-5 z-10 mt-2 mb-6 min-h-[1.2em] -translate-x-1/2 whitespace-nowrap px-4 text-center font-serif text-4xl leading-tight text-[#000000] sm:top-6 sm:text-5xl md:text-6xl"
     >
       <span style={{ color: "#000000" }}>{typedText}</span>
       <motion.span
@@ -381,12 +383,11 @@ export default function Projects() {
       }}
       id="projects"
       aria-label={sectionHeadings.projects[language]}
-      className="relative overflow-hidden bg-[#d8ebf1] dark:bg-gray-800"
-      style={{ height: `calc(100vh + ${scrollDistance}px)` }}
+      className="relative bg-[#DCEEF7] dark:bg-[#0B1120]"
+      style={{ height: `clamp(220vh, calc(100vh + ${scrollDistance}px), 260vh)` }}
     >
-      <div className="sticky top-0 h-screen overflow-hidden bg-[#d8ebf1] transition-colors duration-300 dark:bg-gray-800">
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-[3] h-28 bg-gradient-to-b from-[#1A3D6E]/20 via-transparent to-transparent blur-2xl dark:from-gray-900/70" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-24 bg-gradient-to-b from-transparent to-slate-100/75 blur-xl dark:to-gray-900/75" />
+      <div className="pointer-events-none relative z-10 -mt-16 h-16 sm:h-20 sm:-mt-20 bg-[linear-gradient(to_bottom,#1A3D6E_0%,#4C78A8_38%,#A6CBE3_72%,#DCEEF7_100%)] dark:bg-[linear-gradient(to_bottom,#0B1120_0%,#101827_38%,#151F32_72%,#0B1120_100%)]" />
+      <div className="sticky top-0 h-screen overflow-hidden bg-[#DCEEF7] transition-colors duration-300 dark:bg-[#0B1120]">
         <TypewriterHeading
           text={sectionHeadings.projects[language]}
           reduceMotion={reduceMotion}
@@ -418,7 +419,7 @@ export default function Projects() {
 
         <nav
           aria-label={language === "th" ? "ไทม์ไลน์งานและโปรเจกต์" : "Work and project timeline"}
-          className="absolute bottom-24 left-1/2 z-20 w-[min(760px,calc(100vw-2rem))] -translate-x-1/2 px-2 sm:bottom-20 sm:px-4"
+          className="absolute bottom-10 left-1/2 z-20 w-[min(760px,calc(100vw-2rem))] -translate-x-1/2 px-2 sm:bottom-8 sm:px-4"
         >
           <div className="mb-3 h-7 overflow-hidden text-center">
             <AnimatePresence mode="wait" initial={false}>
