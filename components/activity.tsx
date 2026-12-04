@@ -1,76 +1,56 @@
 "use client";
 
-import { useRef } from "react";
-import { activityData } from "@/lib/data";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { useLanguage } from "@/context/language-context";
+import { activityData } from "@/lib/data";
 
-type ActivityProps = (typeof activityData)[number];
+type ActivityProps = (typeof activityData)[number] & { index: number };
 
 export default function Activity({
   title,
   description,
   imageUrl,
+  badge,
+  index,
 }: ActivityProps) {
   const { language } = useLanguage();
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["0 1", "1.33 1"],
-  });
-  const scaleProgress = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
-  const opacityProgress = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
 
   return (
-    <motion.div
-      ref={ref}
-      style={{
-        scale: scaleProgress,
-        opacity: opacityProgress,
+    <motion.article
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{
+        duration: 0.55,
+        delay: (index % 2) * 0.12,
+        ease: [0.22, 1, 0.36, 1],
       }}
-      className="group mb-4 sm:mb-8 last:mb-0 flex justify-center items-center"
+      className="group overflow-hidden rounded-2xl border border-slate-200/70 bg-[#F1F5F9] shadow-sm transition-transform duration-300 hover:-translate-y-1 dark:border-slate-700 dark:bg-[#1E293B]"
     >
-      <section className="bg-gray-100 w-full max-w-[42rem] border border-black/5 rounded-xl overflow-hidden sm:pr-8 relative sm:h-[20rem] hover:bg-gray-200 transition sm:group-even:pl-8 dark:bg-white/10 dark:border-white/10 dark:hover:bg-white/15 dark:text-white">
-        {/* TEXT */}
-        <div className="pt-5 pb-6 px-5 sm:pl-10 sm:pr-2 sm:pt-10 sm:max-w-[50%] flex flex-col h-full sm:group-even:ml-[18rem]">
-          <h3 className="text-2xl font-serif text-gray-950 dark:text-white">
-            {title[language]}
-          </h3>
-          <p className="mt-2 leading-relaxed text-gray-700 dark:text-white/75">
-            {description[language]}
-          </p>
-        </div>
-
-        {/* MOBILE IMAGE */}
-        <div className="sm:hidden px-5 pb-5">
-          <Image
-            src={imageUrl}
-            alt={title[language]}
-            quality={90}
-            className="w-full h-52 object-cover rounded-lg shadow-md"
-          />
-        </div>
-
-        {/* DESKTOP IMAGE */}
+      <div className="aspect-[16/10] w-full overflow-hidden">
         <Image
           src={imageUrl}
           alt={title[language]}
           quality={95}
-          className="absolute hidden sm:block top-8 -right-40 w-[28.25rem] rounded-t-lg shadow-2xl
-          transition
-          group-hover:scale-[1.04]
-          group-hover:-translate-x-3
-          group-hover:translate-y-3
-          group-hover:-rotate-2
-
-          group-even:group-hover:translate-x-3
-          group-even:group-hover:translate-y-3
-          group-even:group-hover:rotate-2
-
-          group-even:right-[initial] group-even:-left-40"
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-      </section>
-    </motion.div>
+      </div>
+
+      <div className="p-5 sm:p-6">
+        {badge && (
+          <span className="mb-3 inline-flex rounded-full border border-slate-300/80 bg-white/70 px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-600 dark:bg-slate-800/70 dark:text-slate-300">
+            {badge[language]}
+          </span>
+        )}
+        <h3 className="font-serif text-2xl leading-tight text-slate-950 dark:text-white">
+          {title[language]}
+        </h3>
+        <p className="mt-3 text-sm leading-6 text-slate-700 dark:text-slate-300 sm:text-base">
+          {description[language]}
+        </p>
+      </div>
+    </motion.article>
   );
 }

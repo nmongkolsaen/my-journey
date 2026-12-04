@@ -45,6 +45,14 @@ export const links = [
     },
     hash: "#activity",
   },
+  {
+    name: "Skills",
+    label: {
+      th: "ทักษะ",
+      en: "Skills",
+    },
+    hash: "#skills",
+  },
 ] as const;
 
 export const introData = {
@@ -90,7 +98,7 @@ export const sectionHeadings = {
     en: "My Activity",
   },
   projects: {
-    th: "ผลงานและประสบการณ์",
+    th: "ผลงานและโปรเจกต์",
     en: "Work & Projects",
   },
   workSubheading: {
@@ -109,6 +117,7 @@ export const activityData = [
       th: "Majukcloud",
       en: "Majukcloud",
     },
+    badge: { th: "นครราชสีมา", en: "Nakhon Ratchasima" },
     description: {
       th: "ร่วมจัดงาน tech มีแนวคิดของ Cloud Native ที่สามารถไปประยุกต์ใช้กับอะไรก็ได้ เพราะ Cloud Native ไม่ใช่แค่ Cloud แต่เป็นยุคสมัย สถานที่จัด Class Cafe สาขาวัดบูรฬ์ จังหวัดนครราชสีมา",
       en: "Co-organized a tech event centered on Cloud Native concepts that can be applied anywhere—because Cloud Native is not just the cloud, it is an era. Held at Class Cafe, Wat Burapha branch, Nakhon Ratchasima.",
@@ -120,6 +129,7 @@ export const activityData = [
       th: "The Tiger Team Acadamy Camp",
       en: "The Tiger Team Academy Camp",
     },
+    badge: { th: "Camp · 7 วัน 6 คืน", en: "Camp · 7 days 6 nights" },
     description: {
       th: "จัด camp เกี่ยวกับ Climate change 7 วัน 6 คืน เพื่อปลุกพลัง 'Innopreneurship' ในตัวคุณ ผ่านการสร้างสรรค์นวัตกรรมที่ไม่เพียงแค่ท้าทายแต่ยังมีประโยชน์แก่สังคม",
       en: "A 7-day, 6-night Climate Change camp designed to spark 'Innopreneurship' by creating innovations that are both challenging and beneficial to society.",
@@ -131,6 +141,7 @@ export const activityData = [
       th: "TINT",
       en: "TINT",
     },
+    badge: { th: "ASIPP", en: "ASIPP" },
     description: {
       th: "สถาบันเทคโนโลยีนิวเคลียร์แห่งชาติ ดูเครื่อง tokamak ที่ได้รับมอบจากสถาบันพลาสมาฟิสิกส์ ประเทศจีน (ASIPP)",
       en: "Visited the Thailand Institute of Nuclear Technology (TINT) to observe the tokamak device donated by the Institute of Plasma Physics, Chinese Academy of Sciences (ASIPP).",
@@ -142,6 +153,7 @@ export const activityData = [
       th: "งานสัมมนา",
       en: "Startup Seminar",
     },
+    badge: { th: "Origgin", en: "Origgin" },
     description: {
       th: "งานสัมมนาการทำ startups จากบริษัทลงทุนในสิงคโปร์ (Origgin) ที่เริ่มจากงานวิจัยผลักดันให้ออกมาเป็นธุรกิจ",
       en: "Attended a startup seminar by a Singapore-based venture firm (Origgin) focused on turning academic research into viable businesses.",
@@ -153,6 +165,7 @@ export const activityData = [
       th: "Robotphoenix",
       en: "Robotphoenix",
     },
+    badge: { th: "SUT", en: "SUT" },
     description: {
       th: "ร่วมพูดคุยกับบริษัทหุ่นยนต์ในประเทศจีนที่มาเยี่ยมชมหุ่นยนต์ที่มหาวิทยาลัยเทคโนโลยีสุรนารี (SUT)",
       en: "Engaged in discussions with a Chinese robotics company during their visit to Suranaree University of Technology (SUT).",
@@ -164,6 +177,7 @@ export const activityData = [
       th: "Electron microscope",
       en: "Electron Microscope",
     },
+    badge: { th: "University of Maryland", en: "University of Maryland" },
     description: {
       th: "ร่วมพูดคุยกับ Dr. Chiou, Wen-An NanoCenter University of Maryland",
       en: "Had a discussion with Dr. Chiou, Wen-An from the NanoCenter, University of Maryland.",
@@ -271,8 +285,8 @@ export const workExperienceData: WorkProjectItem[] = [
     title: { th: "EFF Prediction", en: "EFF Prediction" },
     period: { th: "2024", en: "2024" },
     description: {
-      th: "งานวิเคราะห์ให้ The Tiger Team Foundation Technology Co., Ltd. ใช้โมเดล Machine Learning ประเมินปริมาณน้ำตาลในอ้อยและประสิทธิภาพการทำงานในโรงงาน",
-      en: "Work for The Tiger Team Foundation Technology Co., Ltd., using a machine learning model to estimate sugarcane sugar content and factory worker efficiency.",
+      th: "งานวิเคราะห์ให้โรงงานน้ำตาลในประเทศไทย ใช้โมเดล Machine Learning ประเมินปริมาณน้ำตาลในอ้อยลดการใช้คนลงพื้นที่ก่อนเก็บเกี่ยวอ้อย",
+      en: "Work for Thai sugar enterprise, using a machine learning model to estimate sugarcane sugar content and factory worker efficiency.",
     },
     role: {
       th: "Freelance Data Analysis · The Tiger Team Foundation Technology Co., Ltd.",

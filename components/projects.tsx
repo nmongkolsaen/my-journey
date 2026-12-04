@@ -51,6 +51,67 @@ function hasKnownPeriod(period: string) {
   return !period.toLowerCase().includes("add") && !period.includes("เพิ่ม");
 }
 
+function TypewriterHeading({ text, reduceMotion }: { text: string; reduceMotion: boolean | null }) {
+  const [typedText, setTypedText] = useState("");
+  const [isInView, setIsInView] = useState(false);
+
+  useEffect(() => {
+    if (!isInView) return;
+
+    let cancelled = false;
+    let typingTimer: ReturnType<typeof setInterval> | undefined;
+
+    setTypedText("");
+
+    if (reduceMotion) {
+      setTypedText(text);
+      return;
+    }
+
+    const startTimer = setTimeout(() => {
+      if (cancelled) return;
+
+      let nextIndex = 0;
+      typingTimer = setInterval(() => {
+        nextIndex += 1;
+        setTypedText(text.slice(0, nextIndex));
+
+        if (nextIndex >= text.length && typingTimer) {
+          clearInterval(typingTimer);
+        }
+      }, 80);
+    }, 120);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(startTimer);
+      if (typingTimer) clearInterval(typingTimer);
+    };
+  }, [text, isInView, reduceMotion]);
+
+  return (
+    <motion.h2
+      whileInView={{ opacity: 1 }}
+      initial={{ opacity: 1 }}
+      onViewportEnter={() => setIsInView(true)}
+      viewport={{ once: true, amount: 0.25 }}
+      aria-label={text}
+      aria-live="polite"
+      className="absolute left-1/2 top-7 z-10 min-h-[1.2em] -translate-x-1/2 whitespace-nowrap px-4 text-center font-serif text-4xl leading-tight text-[#000000] sm:top-9 sm:text-5xl md:text-6xl"
+    >
+      <span style={{ color: "#000000" }}>{typedText}</span>
+      <motion.span
+        aria-hidden="true"
+        animate={{ opacity: [1, 0, 1] }}
+        transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }}
+        className="ml-1 inline-block h-[1em] align-baseline font-sans font-normal leading-none text-[#1a4275]"
+      >
+        |
+      </motion.span>
+    </motion.h2>
+  );
+}
+
 function ProjectCard({
   item,
   index,
@@ -73,10 +134,11 @@ function ProjectCard({
 
   return (
     <motion.article
-      className={`work-project-card group flex h-[min(56vh,580px)] w-[84vw] max-w-[760px] shrink-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-[0_16px_44px_rgba(15,23,42,0.10)] dark:border-slate-700 dark:bg-slate-800 sm:w-[72vw] sm:p-6 ${isTigerTeamCard ? "sm:max-w-[820px]" : ""}`}
+      className={`work-project-card group flex h-[min(56vh,580px)] w-[320px] shrink-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-[0_16px_44px_rgba(15,23,42,0.10)] dark:border-slate-700 dark:bg-slate-800 sm:w-[360px] sm:p-5 md:w-[400px] ${isTigerTeamCard ? "" : ""}`}
       whileHover={reduceMotion ? undefined : { y: -6 }}
       transition={{ type: "spring", stiffness: 280, damping: 26 }}
       aria-label={hasKnownPeriod(period) ? `${item.title[language]} · ${period}` : item.title[language]}
+      data-card-index={index}
     >
       <div className="relative h-[40%] min-h-0 overflow-hidden rounded-lg border border-slate-100 bg-slate-50 dark:border-slate-700 dark:bg-slate-900">
         {item.imageUrl ? (
@@ -85,8 +147,8 @@ function ProjectCard({
               src={item.imageUrl}
               alt={item.title[language]}
               fill
-              sizes="(max-width: 640px) 84vw, 72vw"
-              className={isTigerTeamCard ? "object-contain p-0 sm:p-1" : "object-contain p-2"}
+              sizes="(max-width: 640px) 320px, (max-width: 768px) 360px, 400px"
+              className="w-full object-contain p-1 sm:p-2"
               priority={index < 2}
             />
           </motion.div>
@@ -111,17 +173,17 @@ function ProjectCard({
       <div className="flex min-h-0 flex-1 flex-col pt-4 sm:pt-5">
         <div className="mb-2 flex min-h-6 flex-wrap gap-2">
           {item.tags[language].length > 0 ? item.tags[language].map((tag) => (
-            <span key={tag} className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600 dark:bg-slate-700 dark:text-slate-300">
+            <span key={tag} className="max-w-full break-words rounded-full bg-slate-100 px-2.5 py-1 text-[10px] leading-4 text-slate-600 dark:bg-slate-700 dark:text-slate-300 sm:text-[11px]">
               {tag}
             </span>
           )) : (
             <span className="text-xs text-slate-400">{text.noTags}</span>
           )}
         </div>
-        <h3 className="font-serif text-2xl leading-tight text-slate-900 dark:text-slate-50 sm:text-3xl">
+        <h3 className="break-words font-serif text-xl leading-tight text-slate-900 dark:text-slate-50 sm:text-2xl">
           {item.title[language]}
         </h3>
-        <p className="work-project-description mt-2 line-clamp-3 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300 sm:text-base">
+        <p className="work-project-description mt-2 max-w-full break-words line-clamp-3 text-xs leading-5 text-slate-600 dark:text-slate-300 sm:text-sm sm:leading-6">
           {item.description[language]}
         </p>
         <button
@@ -198,8 +260,31 @@ export default function Projects() {
 
   useEffect(() => {
     return scrollYProgress.on("change", (progress) => {
-      const next = Math.round(progress * (workAndProjectsData.length - 1));
-      setActiveIndex(Math.max(0, Math.min(workAndProjectsData.length - 1, next)));
+      const track = trackRef.current;
+      if (!track) {
+        const next = Math.round(progress * (workAndProjectsData.length - 1));
+        setActiveIndex(Math.max(0, Math.min(workAndProjectsData.length - 1, next)));
+        return;
+      }
+
+      const cards = Array.from(track.querySelectorAll<HTMLElement>(".work-project-card"));
+      if (!cards.length) return;
+
+      const firstOffset = cards[0].offsetLeft;
+      const currentX = progress * scrollDistance;
+      let nearestIndex = 0;
+      let nearestDistance = Number.POSITIVE_INFINITY;
+
+      cards.forEach((card, index) => {
+        const cardOffset = Math.max(0, card.offsetLeft - firstOffset);
+        const distance = Math.abs(cardOffset - currentX);
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearestIndex = index;
+        }
+      });
+
+      setActiveIndex(nearestIndex);
     });
   }, [scrollYProgress]);
 
@@ -241,9 +326,15 @@ export default function Projects() {
 
   const scrollToItem = (index: number) => {
     const section = sectionRef.current;
+    const track = trackRef.current;
     if (!section) return;
+
     const sectionTop = window.scrollY + section.getBoundingClientRect().top;
-    const progress = index / Math.max(1, workAndProjectsData.length - 1);
+    const cards = track ? Array.from(track.querySelectorAll<HTMLElement>(".work-project-card")) : [];
+    const firstOffset = cards[0]?.offsetLeft ?? 0;
+    const targetOffset = cards[index] ? Math.max(0, cards[index].offsetLeft - firstOffset) : 0;
+    const progress = scrollDistance > 0 ? Math.min(1, targetOffset / scrollDistance) : 0;
+
     window.scrollTo({
       top: sectionTop + progress * scrollDistance,
       behavior: reduceMotion ? "instant" : "smooth",
@@ -290,13 +381,16 @@ export default function Projects() {
       }}
       id="projects"
       aria-label={sectionHeadings.projects[language]}
-      className="relative bg-[#d8ebf1] dark:bg-gray-200 dark:border-y dark:border-white/10"
+      className="relative overflow-hidden bg-[#d8ebf1] dark:bg-gray-800"
       style={{ height: `calc(100vh + ${scrollDistance}px)` }}
     >
       <div className="sticky top-0 h-screen overflow-hidden bg-[#d8ebf1] transition-colors duration-300 dark:bg-gray-800">
-        <h2 className="absolute left-1/2 top-7 z-10 -translate-x-1/2 px-4 text-center font-serif text-3xl text-slate-900 dark:text-white sm:top-9 sm:text-4xl">
-          {sectionHeadings.projects[language]}
-        </h2>
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-[3] h-28 bg-gradient-to-b from-[#1A3D6E]/20 via-transparent to-transparent blur-2xl dark:from-gray-900/70" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-24 bg-gradient-to-b from-transparent to-slate-100/75 blur-xl dark:to-gray-900/75" />
+        <TypewriterHeading
+          text={sectionHeadings.projects[language]}
+          reduceMotion={reduceMotion}
+        />
 
         <div
           ref={viewportRef}

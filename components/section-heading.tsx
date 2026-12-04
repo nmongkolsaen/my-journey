@@ -6,7 +6,7 @@ type SectionHeadingProps = {
 
 export default function SectionHeading({ children }: SectionHeadingProps) {
   return (
-    <h2 className="text-4xl sm:text-5xl font-serif capitalize mb-10 text-center mt-8 text-gray-950 dark:text-white transition-colors">
+    <h2 className="mt-2 mb-6 text-center font-serif text-4xl capitalize text-gray-950 transition-colors sm:text-5xl dark:text-white">
       {children}
     </h2>
   );
