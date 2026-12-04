@@ -170,49 +170,273 @@ export const activityData = [
   },
 ] as const;
 
-export const projectsData = [
+type LocalizedText = { th: string; en: string };
+type LocalizedList = { th: readonly string[]; en: readonly string[] };
+
+export type WorkProjectItem = {
+  id: string;
+  category: "work" | "project";
+  title: LocalizedText;
+  period: LocalizedText;
+  description: LocalizedText;
+  role: LocalizedText;
+  tags: LocalizedList;
+  caseStudy: {
+    problem: LocalizedText;
+    solution: LocalizedText;
+    highlights: LocalizedList;
+  };
+  links: { github: string | null; demo: string | null };
+  imageUrl: StaticImageData | null;
+  placeholder?: boolean;
+};
+
+export const workExperienceData: WorkProjectItem[] = [
   {
-    title: {
-      th: "PromptGov",
-      en: "PromptGov",
-    },
+    id: "mis-center-bi-developer",
+    category: "work",
+    title: { th: "MIS Center, SUT", en: "MIS Center, SUT" },
+    period: { th: "ตุลาคม 2025 – พฤศจิกายน 2026", en: "October 2025 – November 2026" },
     description: {
-      th: "website สร้างเอกสารทางการ ที่ช่วยคุณลดเวลาและความยุ่งยากในการเขียนเอกสารลง โดยใช้ AI generate ข้อความ",
-      en: "A web application for drafting formal documents that reduces writing time and complexity using AI-generated text.",
+      th: "รวบรวมความต้องการทางธุรกิจ วางมาตรฐาน KPI สร้าง Data Warehouse และ ETL ด้วย SQL พร้อมพัฒนา Power BI dashboard สำหรับติดตามผลการดำเนินงาน",
+      en: "Gathered business requirements, standardized KPIs, built SQL data warehouse models and ETL pipelines, and developed Power BI dashboards for operational reporting.",
     },
+    role: { th: "BI Developer", en: "BI Developer" },
+    tags: {
+      th: ["Power BI", "SQL", "Data Warehouse", "ETL", "KPI"],
+      en: ["Power BI", "SQL", "Data Warehouse", "ETL", "KPI"],
+    },
+    caseStudy: {
+      problem: {
+        th: "ข้อมูลปฏิบัติการต้องถูกจัดระเบียบให้เป็นแหล่งข้อมูลที่เชื่อถือได้ พร้อม KPI และตรรกะรายงานที่เป็นมาตรฐาน",
+        en: "Operational data needed a reliable source of truth with standardized KPIs and reporting logic.",
+      },
+      solution: {
+        th: "ทำงานร่วมกับผู้เกี่ยวข้องเพื่อเก็บ requirement และทำ data flow จากนั้นสร้าง Data Warehouse model กับ ETL pipeline ด้วย SQL และ dashboard แบบ self-service ด้วย Power BI",
+        en: "Partnered with stakeholders on requirements and data flows, then built SQL warehouse models and ETL pipelines alongside self-service Power BI dashboards.",
+      },
+      highlights: {
+        th: ["กำหนด KPI และ reporting logic มาตรฐาน", "แปลงข้อมูลปฏิบัติการเป็นแหล่งข้อมูลกลาง", "สร้าง dashboard เพื่อสนับสนุนการตัดสินใจ"],
+        en: ["Standardized KPIs and reporting logic", "Created a centralized source for operational data", "Delivered dashboards for decision support"],
+      },
+    },
+    links: { github: null, demo: null },
+    imageUrl: null,
+  },
+  {
+    id: "tiger-team-freelance-analysis",
+    category: "work",
+    title: { th: "The Tiger Team Foundation Technology Co., Ltd.", en: "The Tiger Team Foundation Technology Co., Ltd." },
+    period: { th: "2024", en: "2024" },
+    description: {
+      th: "ทำงานวิเคราะห์ข้อมูลแบบ freelance ครอบคลุมการวางแผนเส้นทางขนส่งและการพัฒนาโมเดลคาดการณ์คุณภาพอ้อย",
+      en: "Freelance data analysis across transportation route planning and a sugarcane quality prediction model.",
+    },
+    role: { th: "Freelance Data Analysis", en: "Freelance Data Analysis" },
+    tags: {
+      th: ["Euclidean Distance", "Hybrid Genetic Search", "LLM", "Predictive Model"],
+      en: ["Euclidean Distance", "Hybrid Genetic Search", "LLM", "Predictive Model"],
+    },
+    caseStudy: {
+      problem: {
+        th: "โจทย์ครอบคลุมการเพิ่มประสิทธิภาพเส้นทางขนส่ง และลดการตรวจวัดระดับน้ำตาลในอ้อยด้วยมือ",
+        en: "The work addressed transportation route optimization and reducing manual sugar-level inspections in sugarcane.",
+      },
+      solution: {
+        th: "คำนวณระยะทาง Euclidean และเปรียบเทียบ 7 base models กับ Hybrid Genetic Search; อีกส่วนพัฒนา LLM predictive model จากข้อมูล 4 ปีเพื่อคาดการณ์ระดับน้ำตาล",
+        en: "Processed Euclidean distance metrics and benchmarked seven base models against Hybrid Genetic Search; separately built an LLM predictive model on four years of data to forecast sugar levels.",
+      },
+      highlights: {
+        th: ["เพิ่มประสิทธิภาพเส้นทางด้วยการเปรียบเทียบอัลกอริทึม", "พัฒนาโมเดลคาดการณ์จากข้อมูล 4 ปี", "ช่วยลดการตรวจวัดด้วยมือ"],
+        en: ["Benchmarked algorithms for route optimization", "Built a prediction model using four years of data", "Reduced manual inspections"],
+      },
+    },
+    links: { github: null, demo: null },
+    imageUrl: null,
+  },
+];
+
+export const projectsData: WorkProjectItem[] = [
+  {
+    id: "promptgov",
+    category: "project",
+    title: { th: "PromptGov", en: "PromptGov" },
+    period: { th: "เพิ่มช่วงเวลา", en: "Add dates" },
+    description: {
+      th: "เว็บไซต์สร้างเอกสารทางการที่ช่วยลดเวลาและความยุ่งยากในการเขียน โดยใช้ AI สร้างข้อความ",
+      en: "A web application for drafting formal documents with AI-generated text to reduce writing time and complexity.",
+    },
+    role: { th: "เพิ่มบทบาทของคุณ", en: "Add your role" },
+    tags: { th: ["Generative AI", "เอกสารทางการ"], en: ["Generative AI", "Formal documents"] },
+    caseStudy: {
+      problem: {
+        th: "การเริ่มต้นร่างเอกสารทางการใช้เวลาและมีขั้นตอนยุ่งยาก",
+        en: "Starting a formal document can be time-consuming and cumbersome.",
+      },
+      solution: {
+        th: "สร้างเว็บไซต์ที่ใช้ AI ช่วยร่างข้อความสำหรับเอกสารทางการ",
+        en: "Built a website that uses AI to help draft text for formal documents.",
+      },
+      highlights: {
+        th: ["ช่วยเริ่มต้นร่างเอกสาร", "ลดความซับซ้อนในการเขียน"],
+        en: ["Helps users start a draft", "Reduces friction in formal writing"],
+      },
+    },
+    links: { github: null, demo: null },
     imageUrl: govImg,
   },
   {
-    title: {
-      th: "Renewable Energy Prices",
-      en: "Renewable Energy Prices",
-    },
+    id: "renewable-energy-prices",
+    category: "project",
+    title: { th: "Renewable Energy Prices", en: "Renewable Energy Prices" },
+    period: { th: "เพิ่มช่วงเวลา", en: "Add dates" },
     description: {
-      th: "ทำนายราคาพลังงานหมุนเวียนโดยใช้ machine learning model",
+      th: "คาดการณ์ราคาพลังงานหมุนเวียนด้วยโมเดล Machine Learning",
       en: "Predicting renewable energy prices using a machine learning model.",
     },
+    role: { th: "เพิ่มบทบาทของคุณ", en: "Add your role" },
+    tags: { th: ["Machine Learning", "พลังงานหมุนเวียน"], en: ["Machine Learning", "Renewable energy"] },
+    caseStudy: {
+      problem: {
+        th: "ต้องการคาดการณ์ราคาพลังงานหมุนเวียนจากข้อมูลที่มี",
+        en: "The project explores forecasting renewable energy prices from available data.",
+      },
+      solution: {
+        th: "ใช้โมเดล Machine Learning เพื่อทำนายราคา",
+        en: "Applied a machine learning model to predict prices.",
+      },
+      highlights: {
+        th: ["ใช้โมเดล Machine Learning", "มุ่งเน้นการคาดการณ์ราคาพลังงาน"],
+        en: ["Uses a machine learning model", "Focuses on energy price forecasting"],
+      },
+    },
+    links: { github: null, demo: null },
     imageUrl: puImg,
   },
   {
-    title: {
-      th: "Detect Depression",
-      en: "Detect Depression",
-    },
+    id: "detect-depression",
+    category: "project",
+    title: { th: "Detect Depression", en: "Detect Depression" },
+    period: { th: "เพิ่มช่วงเวลา", en: "Add dates" },
     description: {
-      th: "ตรวจจับใบหน้าเพื่อแสดงผลเบื้องต้นในการตรวจโรคซึมเศร้า ใช้ Object detection",
-      en: "Facial detection for preliminary depression screening using Object Detection.",
+      th: "ตรวจจับใบหน้าเพื่อแสดงผลเบื้องต้นสำหรับโครงการตรวจคัดกรองภาวะซึมเศร้าด้วย Object Detection",
+      en: "Facial detection for preliminary depression screening using object detection.",
     },
+    role: { th: "เพิ่มบทบาทของคุณ", en: "Add your role" },
+    tags: { th: ["Object Detection", "การตรวจจับใบหน้า"], en: ["Object Detection", "Facial detection"] },
+    caseStudy: {
+      problem: {
+        th: "ต้องการแสดงผลการตรวจจับใบหน้าเบื้องต้นในโครงการคัดกรอง",
+        en: "The project needed to present preliminary facial-detection results for a screening concept.",
+      },
+      solution: {
+        th: "ใช้ Object Detection เพื่อตรวจจับใบหน้าและแสดงผลเบื้องต้น",
+        en: "Used object detection to identify faces and display preliminary results.",
+      },
+      highlights: {
+        th: ["ใช้ Object Detection", "เป็นผลเบื้องต้น ไม่ใช่การวินิจฉัยทางการแพทย์"],
+        en: ["Uses object detection", "Provides preliminary output, not a medical diagnosis"],
+      },
+    },
+    links: { github: null, demo: null },
     imageUrl: objectImg,
   },
   {
-    title: {
-      th: "EFF Prediction",
-      en: "EFF Prediction",
-    },
+    id: "eff-prediction",
+    category: "project",
+    title: { th: "EFF Prediction", en: "EFF Prediction" },
+    period: { th: "เพิ่มช่วงเวลา", en: "Add dates" },
     description: {
-      th: "ตรวจวัดปริมาณน้ำตาลในอ้อย และ ประสิทธิภาพการทำงานของคนในโรงงาน โดยใช้ machine learning model",
+      th: "ใช้โมเดล Machine Learning ประเมินปริมาณน้ำตาลในอ้อยและประสิทธิภาพการทำงานในโรงงาน",
       en: "Measuring sugarcane sugar content and factory worker efficiency using a machine learning model.",
     },
+    role: { th: "เพิ่มบทบาทของคุณ", en: "Add your role" },
+    tags: { th: ["Machine Learning", "อ้อย", "ประสิทธิภาพโรงงาน"], en: ["Machine Learning", "Sugarcane", "Factory efficiency"] },
+    caseStudy: {
+      problem: {
+        th: "โครงการต้องการประเมินทั้งปริมาณน้ำตาลในอ้อยและประสิทธิภาพการทำงาน",
+        en: "The project aims to assess sugar content in sugarcane and factory worker efficiency.",
+      },
+      solution: {
+        th: "ใช้โมเดล Machine Learning เพื่อช่วยวิเคราะห์ตัวชี้วัดทั้งสองด้าน",
+        en: "Applied a machine learning model to analyze both measures.",
+      },
+      highlights: {
+        th: ["วิเคราะห์ปริมาณน้ำตาลในอ้อย", "ประเมินประสิทธิภาพการทำงานในโรงงาน"],
+        en: ["Analyzes sugar content in sugarcane", "Assesses factory work efficiency"],
+      },
+    },
+    links: { github: null, demo: null },
     imageUrl: misImg,
   },
-] as const;
+  {
+    id: "executive-decision-dashboard",
+    category: "project",
+    title: { th: "Executive Decision-Support Dashboard", en: "Executive Decision-Support Dashboard Project" },
+    period: { th: "เพิ่มช่วงเวลา", en: "Add dates" },
+    description: {
+      th: "ออกแบบ Medallion data pipeline และ Star Schema ก่อนพัฒนา dashboard BI บนเว็บเพื่อสื่อสารตัวชี้วัดให้ผู้บริหาร",
+      en: "Designed a Medallion data pipeline and Star Schema, then built web-based BI dashboards to communicate metrics for executive decisions.",
+    },
+    role: {
+      th: "วิเคราะห์ requirement, data pipeline และ dashboard BI",
+      en: "Requirements, data pipeline, and BI dashboard development",
+    },
+    tags: {
+      th: ["Medallion Architecture", "Star Schema", "Data Pipeline", "BI Dashboard"],
+      en: ["Medallion Architecture", "Star Schema", "Data Pipeline", "BI Dashboard"],
+    },
+    caseStudy: {
+      problem: {
+        th: "ข้อมูลจากหลายชุดต้องผ่านการทำ profile และจัดรูปแบบให้พร้อมวิเคราะห์ ก่อนนำเสนอ metric ที่ซับซ้อนแก่ผู้บริหาร",
+        en: "Multiple datasets needed profiling and consistent modeling before complex metrics could support executive decisions.",
+      },
+      solution: {
+        th: "เก็บความต้องการผู้ใช้ ทำ data profiling ออกแบบ Medallion pipeline กับ Star Schema และเผยแพร่ dashboard BI บนเว็บ",
+        en: "Gathered user requirements, profiled datasets, designed a Medallion pipeline with a Star Schema, and deployed web-based BI dashboards.",
+      },
+      highlights: {
+        th: ["ออกแบบ data model แบบ Star Schema", "สร้าง pipeline สำหรับข้อมูลพร้อมวิเคราะห์", "แปลง metric เป็นภาพที่ใช้ตัดสินใจได้"],
+        en: ["Designed a Star Schema data model", "Created an analysis-ready pipeline", "Translated metrics into decision-support visuals"],
+      },
+    },
+    links: { github: null, demo: null },
+    imageUrl: null,
+  },
+  {
+    id: "candlestick-pattern-detection",
+    category: "project",
+    title: { th: "Candlestick Pattern Detection", en: "Candlestick Pattern Detection" },
+    period: { th: "เพิ่มช่วงเวลา", en: "Add dates" },
+    description: {
+      th: "สร้าง Vision Transformer ด้วย PyTorch และ pipeline แปลงข้อมูล OHLC time series เป็นภาพกราฟเพื่อจำแนกรูปแบบแท่งเทียน",
+      en: "Built a Vision Transformer in PyTorch and a pipeline that converts OHLC time-series data into chart images to classify candlestick patterns.",
+    },
+    role: {
+      th: "พัฒนา Vision Transformer และ data pipeline",
+      en: "Vision Transformer and data pipeline development",
+    },
+    tags: {
+      th: ["Vision Transformer", "PyTorch", "OHLC", "Time Series"],
+      en: ["Vision Transformer", "PyTorch", "OHLC", "Time Series"],
+    },
+    caseStudy: {
+      problem: {
+        th: "ข้อมูลราคา OHLC เป็น time series และต้องแปลงให้อยู่ในรูปแบบที่โมเดล vision ใช้จำแนกรูปแบบได้",
+        en: "OHLC data is time-series data and needed a visual representation suitable for pattern classification.",
+      },
+      solution: {
+        th: "สร้าง Vision Transformer architecture ด้วย PyTorch และออกแบบ pipeline แปลง OHLC data เป็น chart images",
+        en: "Created a Vision Transformer architecture from scratch in PyTorch and engineered an OHLC-to-chart-image pipeline.",
+      },
+      highlights: {
+        th: ["สร้าง Vision Transformer architecture ด้วย PyTorch", "แปลง OHLC time series เป็น chart images", "จำแนกรูปแบบ candlestick"],
+        en: ["Built a Vision Transformer architecture in PyTorch", "Converted OHLC time series into chart images", "Classified candlestick patterns"],
+      },
+    },
+    links: { github: null, demo: null },
+    imageUrl: null,
+  },
+];
+
+export const workAndProjectsData = [...workExperienceData, ...projectsData];

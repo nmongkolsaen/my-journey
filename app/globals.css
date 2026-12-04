@@ -17,3 +17,21 @@
   }
 }
 
+@media (max-height: 700px) {
+  .work-projects-window {
+    top: 14%;
+    bottom: 42%;
+  }
+
+  .work-project-card {
+    height: min(44vh, 320px) !important;
+  }
+
+  .work-project-description {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
+
