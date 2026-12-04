@@ -69,10 +69,11 @@ function ProjectCard({
   const imageOffset = useTransform(progress, [0, 1], reduceMotion ? [0, 0] : [18, -18]);
   const text = labels[language];
   const period = item.period[language];
+  const isTigerTeamCard = item.id === "tiger-team-freelance-analysis";
 
   return (
     <motion.article
-      className="work-project-card group flex h-[min(56vh,580px)] w-[84vw] max-w-[760px] shrink-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-[0_16px_44px_rgba(15,23,42,0.10)] dark:border-slate-700 dark:bg-slate-800 sm:w-[72vw] sm:p-6"
+      className={`work-project-card group flex h-[min(56vh,580px)] w-[84vw] max-w-[760px] shrink-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-[0_16px_44px_rgba(15,23,42,0.10)] dark:border-slate-700 dark:bg-slate-800 sm:w-[72vw] sm:p-6 ${isTigerTeamCard ? "sm:max-w-[820px]" : ""}`}
       whileHover={reduceMotion ? undefined : { y: -6 }}
       transition={{ type: "spring", stiffness: 280, damping: 26 }}
       aria-label={hasKnownPeriod(period) ? `${item.title[language]} · ${period}` : item.title[language]}
@@ -85,7 +86,7 @@ function ProjectCard({
               alt={item.title[language]}
               fill
               sizes="(max-width: 640px) 84vw, 72vw"
-              className="object-contain p-2"
+              className={isTigerTeamCard ? "object-contain p-0 sm:p-1" : "object-contain p-2"}
               priority={index < 2}
             />
           </motion.div>
@@ -257,7 +258,7 @@ export default function Projects() {
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0 || (event.target as HTMLElement).closest("button, a")) return;
-    drag.current = { active: true, pointerId: event.pointerId, startX: event.clientX, startY: window.scrollY };
+    drag.current = { active: true, pointerId: event.pointerId, startX: event.clientX, startY: 0 };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
 
@@ -289,10 +290,10 @@ export default function Projects() {
       }}
       id="projects"
       aria-label={sectionHeadings.projects[language]}
-      className="relative bg-[#86aac0] dark:bg-gray-800 dark:border-y dark:border-white/10"
+      className="relative bg-[#d8ebf1] dark:bg-gray-200 dark:border-y dark:border-white/10"
       style={{ height: `calc(100vh + ${scrollDistance}px)` }}
     >
-      <div className="sticky top-0 h-screen overflow-hidden bg-[#86aac0] transition-colors duration-300 dark:bg-gray-800">
+      <div className="sticky top-0 h-screen overflow-hidden bg-[#d8ebf1] transition-colors duration-300 dark:bg-gray-800">
         <h2 className="absolute left-1/2 top-7 z-10 -translate-x-1/2 px-4 text-center font-serif text-3xl text-slate-900 dark:text-white sm:top-9 sm:text-4xl">
           {sectionHeadings.projects[language]}
         </h2>

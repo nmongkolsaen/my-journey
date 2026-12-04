@@ -7,6 +7,10 @@ import chinaImg from "@/public/assets/china.jpg";
 import microImg from "@/public/assets/micro.jpg";
 import govImg from "@/public/assets/gov.jpg";
 import misImg from "@/public/assets/mis.jpg";
+import sutMisImg from "@/public/assets/sut-mis.jpeg";
+import executiveImg from "@/public/assets/Executive.png";
+import candlestickImg from "@/public/assets/candlestick.png";
+import capacitatedImg from "@/public/assets/capacitated.png";
 
 export const links = [
   {
@@ -223,19 +227,22 @@ export const workExperienceData: WorkProjectItem[] = [
       },
     },
     links: { github: null, demo: null },
-    imageUrl: null,
+    imageUrl: sutMisImg,
   },
   {
     id: "tiger-team-freelance-analysis",
     category: "work",
     timelineYear: "2024",
-    title: { th: "The Tiger Team Foundation Technology Co., Ltd.", en: "The Tiger Team Foundation Technology Co., Ltd." },
+    title: { th: "Capacitated Vehicle Routing", en: "Capacitated Vehicle Routing" },
     period: { th: "2024", en: "2024" },
     description: {
       th: "ทำงานวิเคราะห์ข้อมูลแบบ freelance ครอบคลุมการวางแผนเส้นทางขนส่งและการพัฒนาโมเดลคาดการณ์คุณภาพอ้อย",
       en: "Freelance data analysis across transportation route planning and a sugarcane quality prediction model.",
     },
-    role: { th: "Freelance Data Analysis", en: "Freelance Data Analysis" },
+    role: {
+      th: "Freelance Data Analysis · The Tiger Team Foundation Technology Co., Ltd.",
+      en: "Freelance Data Analysis · The Tiger Team Foundation Technology Co., Ltd.",
+    },
     tags: {
       th: ["Euclidean Distance", "Hybrid Genetic Search", "LLM", "Predictive Model"],
       en: ["Euclidean Distance", "Hybrid Genetic Search", "LLM", "Predictive Model"],
@@ -255,7 +262,7 @@ export const workExperienceData: WorkProjectItem[] = [
       },
     },
     links: { github: null, demo: null },
-    imageUrl: null,
+    imageUrl: capacitatedImg,
   },
   {
     id: "eff-prediction",
@@ -354,7 +361,7 @@ export const projectsData: WorkProjectItem[] = [
       },
     },
     links: { github: null, demo: null },
-    imageUrl: null,
+    imageUrl: executiveImg,
   },
   {
     id: "candlestick-pattern-detection",
@@ -389,7 +396,7 @@ export const projectsData: WorkProjectItem[] = [
       },
     },
     links: { github: null, demo: null },
-    imageUrl: null,
+    imageUrl: candlestickImg,
   },
 ];
 
