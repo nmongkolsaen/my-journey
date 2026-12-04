@@ -10,7 +10,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { sectionHeadings, workAndProjectsData, type WorkProjectItem } from "@/lib/data";
+import { sectionHeadings, timelineYears, workAndProjectsData, type WorkProjectItem } from "@/lib/data";
 import { useLanguage } from "@/context/language-context";
 import { useSectionInView } from "@/lib/hook";
 
@@ -47,6 +47,10 @@ const labels = {
   },
 } as const;
 
+function hasKnownPeriod(period: string) {
+  return !period.toLowerCase().includes("add") && !period.includes("เพิ่ม");
+}
+
 function ProjectCard({
   item,
   index,
@@ -64,13 +68,14 @@ function ProjectCard({
 }) {
   const imageOffset = useTransform(progress, [0, 1], reduceMotion ? [0, 0] : [18, -18]);
   const text = labels[language];
+  const period = item.period[language];
 
   return (
     <motion.article
       className="work-project-card group flex h-[min(56vh,580px)] w-[84vw] max-w-[760px] shrink-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-[0_16px_44px_rgba(15,23,42,0.10)] dark:border-slate-700 dark:bg-slate-800 sm:w-[72vw] sm:p-6"
       whileHover={reduceMotion ? undefined : { y: -6 }}
       transition={{ type: "spring", stiffness: 280, damping: 26 }}
-      aria-label={`${item.title[language]} · ${item.period[language]}`}
+      aria-label={hasKnownPeriod(period) ? `${item.title[language]} · ${period}` : item.title[language]}
     >
       <div className="relative h-[40%] min-h-0 overflow-hidden rounded-lg border border-slate-100 bg-slate-50 dark:border-slate-700 dark:bg-slate-900">
         {item.imageUrl ? (
@@ -94,9 +99,11 @@ function ProjectCard({
           <span className="rounded-full border border-white/70 bg-white/85 px-3 py-1 text-[11px] font-semibold text-slate-700 shadow-sm backdrop-blur-md dark:border-slate-600 dark:bg-slate-900/85 dark:text-slate-200">
             {item.category === "work" ? text.work : text.project}
           </span>
-          <span className="rounded-full border border-white/70 bg-white/85 px-3 py-1 text-[11px] font-semibold text-slate-600 shadow-sm backdrop-blur-md dark:border-slate-600 dark:bg-slate-900/85 dark:text-slate-300">
-            {item.period[language]}
-          </span>
+          {hasKnownPeriod(period) && (
+            <span className="rounded-full border border-white/70 bg-white/85 px-3 py-1 text-[11px] font-semibold text-slate-600 shadow-sm backdrop-blur-md dark:border-slate-600 dark:bg-slate-900/85 dark:text-slate-300">
+              {period}
+            </span>
+          )}
         </div>
       </div>
 
@@ -268,6 +275,11 @@ export default function Projects() {
 
   const text = labels[language];
   const activeItem = workAndProjectsData[activeIndex];
+  const timelineYearCounts = timelineYears.map((year) => ({
+    year,
+    count: workAndProjectsData.filter((item) => item.timelineYear === year).length,
+  }));
+  const undatedItemCount = workAndProjectsData.filter((item) => item.timelineYear === null).length;
 
   return (
     <section
@@ -277,11 +289,11 @@ export default function Projects() {
       }}
       id="projects"
       aria-label={sectionHeadings.projects[language]}
-      className="relative bg-white dark:bg-[#0B1120]"
+      className="relative bg-[#86aac0] dark:bg-gray-800 dark:border-y dark:border-white/10"
       style={{ height: `calc(100vh + ${scrollDistance}px)` }}
     >
-      <div className="sticky top-0 h-screen overflow-hidden bg-white transition-colors dark:bg-[#0B1120]">
-        <h2 className="absolute left-1/2 top-7 z-10 -translate-x-1/2 px-4 text-center font-serif text-3xl text-slate-900 dark:text-slate-50 sm:top-9 sm:text-4xl">
+      <div className="sticky top-0 h-screen overflow-hidden bg-[#86aac0] transition-colors duration-300 dark:bg-gray-800">
+        <h2 className="absolute left-1/2 top-7 z-10 -translate-x-1/2 px-4 text-center font-serif text-3xl text-slate-900 dark:text-white sm:top-9 sm:text-4xl">
           {sectionHeadings.projects[language]}
         </h2>
 
@@ -321,10 +333,11 @@ export default function Projects() {
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: reduceMotion ? 0 : -8, opacity: 0 }}
                 transition={{ duration: reduceMotion ? 0 : 0.2 }}
-                className="truncate text-sm font-bold text-slate-800 dark:text-slate-100 sm:text-base"
+                className="truncate text-sm font-bold text-slate-900 dark:text-white sm:text-base"
                 aria-live="polite"
               >
-                {activeItem.title[language]} · {activeItem.period[language]}
+                {activeItem.title[language]}
+                {hasKnownPeriod(activeItem.period[language]) && ` · ${activeItem.period[language]}`}
               </motion.p>
             </AnimatePresence>
           </div>
@@ -333,10 +346,10 @@ export default function Projects() {
               <button
                 key={item.id}
                 type="button"
-                aria-label={`${item.title[language]} · ${item.period[language]}`}
+                aria-label={hasKnownPeriod(item.period[language]) ? `${item.title[language]} · ${item.period[language]}` : item.title[language]}
                 aria-current={activeIndex === index ? "step" : undefined}
                 onClick={() => scrollToItem(index)}
-                className="group relative flex h-full min-w-0 flex-1 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B1120]"
+                className="group relative flex h-full min-w-0 flex-1 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-sky-800 focus-visible:ring-offset-2 focus-visible:ring-offset-[#86aac0] dark:focus-visible:ring-offset-gray-800"
               >
                 <motion.span
                   className={`block w-full rounded-full ${activeIndex === index ? "bg-[#1A3D6E] dark:bg-[#38BDF8]" : "bg-[#CBD5E1] dark:bg-[#475569]"}`}
@@ -347,12 +360,13 @@ export default function Projects() {
               </button>
             ))}
           </div>
-          <div className="mt-2 flex text-[10px] text-slate-500 dark:text-slate-400 sm:text-xs">
-            {workAndProjectsData.map((item) => (
-              <span key={item.id} className="min-w-0 flex-1 truncate text-center">
-                {item.period[language].toLowerCase().includes("add") || item.period[language].includes("เพิ่ม") ? "···" : item.period[language]}
+          <div className="mt-2 flex text-[10px] text-slate-700 dark:text-gray-300 sm:text-xs">
+            {timelineYearCounts.map(({ year, count }) => count > 0 && (
+              <span key={year} className="truncate text-center" style={{ flex: `${count} 1 0%` }}>
+                {year}
               </span>
             ))}
+            {undatedItemCount > 0 && <span aria-hidden="true" style={{ flex: `${undatedItemCount} 1 0%` }} />}
           </div>
         </nav>
       </div>
@@ -392,7 +406,8 @@ export default function Projects() {
               </button>
               <div className="pr-12">
                 <p className="text-sm font-semibold text-[#1A3D6E] dark:text-sky-400">
-                  {selectedItem.category === "work" ? text.work : text.project} · {selectedItem.period[language]}
+                  {selectedItem.category === "work" ? text.work : text.project}
+                  {hasKnownPeriod(selectedItem.period[language]) && ` · ${selectedItem.period[language]}`}
                 </p>
                 <h2 id="work-project-dialog-title" className="mt-1 font-serif text-3xl text-slate-900 dark:text-slate-50 sm:text-4xl">
                   {selectedItem.title[language]}

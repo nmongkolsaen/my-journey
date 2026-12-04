@@ -6,8 +6,6 @@ import origginImg from "@/public/assets/origgin.jpg";
 import chinaImg from "@/public/assets/china.jpg";
 import microImg from "@/public/assets/micro.jpg";
 import govImg from "@/public/assets/gov.jpg";
-import puImg from "@/public/assets/pu.jpg";
-import objectImg from "@/public/assets/object.png";
 import misImg from "@/public/assets/mis.jpg";
 
 export const links = [
@@ -172,10 +170,13 @@ export const activityData = [
 
 type LocalizedText = { th: string; en: string };
 type LocalizedList = { th: readonly string[]; en: readonly string[] };
+export const timelineYears = ["2026", "2025", "2024"] as const;
+type TimelineYear = (typeof timelineYears)[number] | null;
 
 export type WorkProjectItem = {
   id: string;
   category: "work" | "project";
+  timelineYear: TimelineYear;
   title: LocalizedText;
   period: LocalizedText;
   description: LocalizedText;
@@ -195,6 +196,7 @@ export const workExperienceData: WorkProjectItem[] = [
   {
     id: "mis-center-bi-developer",
     category: "work",
+    timelineYear: "2026",
     title: { th: "MIS Center, SUT", en: "MIS Center, SUT" },
     period: { th: "ตุลาคม 2025 – พฤศจิกายน 2026", en: "October 2025 – November 2026" },
     description: {
@@ -226,6 +228,7 @@ export const workExperienceData: WorkProjectItem[] = [
   {
     id: "tiger-team-freelance-analysis",
     category: "work",
+    timelineYear: "2024",
     title: { th: "The Tiger Team Foundation Technology Co., Ltd.", en: "The Tiger Team Foundation Technology Co., Ltd." },
     period: { th: "2024", en: "2024" },
     description: {
@@ -254,14 +257,47 @@ export const workExperienceData: WorkProjectItem[] = [
     links: { github: null, demo: null },
     imageUrl: null,
   },
+  {
+    id: "eff-prediction",
+    category: "work",
+    timelineYear: "2024",
+    title: { th: "EFF Prediction", en: "EFF Prediction" },
+    period: { th: "2024", en: "2024" },
+    description: {
+      th: "งานวิเคราะห์ให้ The Tiger Team Foundation Technology Co., Ltd. ใช้โมเดล Machine Learning ประเมินปริมาณน้ำตาลในอ้อยและประสิทธิภาพการทำงานในโรงงาน",
+      en: "Work for The Tiger Team Foundation Technology Co., Ltd., using a machine learning model to estimate sugarcane sugar content and factory worker efficiency.",
+    },
+    role: {
+      th: "Freelance Data Analysis · The Tiger Team Foundation Technology Co., Ltd.",
+      en: "Freelance Data Analysis · The Tiger Team Foundation Technology Co., Ltd.",
+    },
+    tags: { th: ["Machine Learning", "อ้อย", "ประสิทธิภาพโรงงาน"], en: ["Machine Learning", "Sugarcane", "Factory efficiency"] },
+    caseStudy: {
+      problem: {
+        th: "โครงการต้องการประเมินทั้งปริมาณน้ำตาลในอ้อยและประสิทธิภาพการทำงาน",
+        en: "The project aims to assess sugar content in sugarcane and factory worker efficiency.",
+      },
+      solution: {
+        th: "ใช้โมเดล Machine Learning เพื่อช่วยวิเคราะห์ตัวชี้วัดทั้งสองด้าน",
+        en: "Applied a machine learning model to analyze both measures.",
+      },
+      highlights: {
+        th: ["วิเคราะห์ปริมาณน้ำตาลในอ้อย", "ประเมินประสิทธิภาพการทำงานในโรงงาน"],
+        en: ["Analyzes sugar content in sugarcane", "Assesses factory work efficiency"],
+      },
+    },
+    links: { github: null, demo: null },
+    imageUrl: misImg,
+  },
 ];
 
 export const projectsData: WorkProjectItem[] = [
   {
     id: "promptgov",
     category: "project",
+    timelineYear: "2024",
     title: { th: "PromptGov", en: "PromptGov" },
-    period: { th: "เพิ่มช่วงเวลา", en: "Add dates" },
+    period: { th: "2024", en: "2024" },
     description: {
       th: "เว็บไซต์สร้างเอกสารทางการที่ช่วยลดเวลาและความยุ่งยากในการเขียน โดยใช้ AI สร้างข้อความ",
       en: "A web application for drafting formal documents with AI-generated text to reduce writing time and complexity.",
@@ -286,94 +322,11 @@ export const projectsData: WorkProjectItem[] = [
     imageUrl: govImg,
   },
   {
-    id: "renewable-energy-prices",
-    category: "project",
-    title: { th: "Renewable Energy Prices", en: "Renewable Energy Prices" },
-    period: { th: "เพิ่มช่วงเวลา", en: "Add dates" },
-    description: {
-      th: "คาดการณ์ราคาพลังงานหมุนเวียนด้วยโมเดล Machine Learning",
-      en: "Predicting renewable energy prices using a machine learning model.",
-    },
-    role: { th: "เพิ่มบทบาทของคุณ", en: "Add your role" },
-    tags: { th: ["Machine Learning", "พลังงานหมุนเวียน"], en: ["Machine Learning", "Renewable energy"] },
-    caseStudy: {
-      problem: {
-        th: "ต้องการคาดการณ์ราคาพลังงานหมุนเวียนจากข้อมูลที่มี",
-        en: "The project explores forecasting renewable energy prices from available data.",
-      },
-      solution: {
-        th: "ใช้โมเดล Machine Learning เพื่อทำนายราคา",
-        en: "Applied a machine learning model to predict prices.",
-      },
-      highlights: {
-        th: ["ใช้โมเดล Machine Learning", "มุ่งเน้นการคาดการณ์ราคาพลังงาน"],
-        en: ["Uses a machine learning model", "Focuses on energy price forecasting"],
-      },
-    },
-    links: { github: null, demo: null },
-    imageUrl: puImg,
-  },
-  {
-    id: "detect-depression",
-    category: "project",
-    title: { th: "Detect Depression", en: "Detect Depression" },
-    period: { th: "เพิ่มช่วงเวลา", en: "Add dates" },
-    description: {
-      th: "ตรวจจับใบหน้าเพื่อแสดงผลเบื้องต้นสำหรับโครงการตรวจคัดกรองภาวะซึมเศร้าด้วย Object Detection",
-      en: "Facial detection for preliminary depression screening using object detection.",
-    },
-    role: { th: "เพิ่มบทบาทของคุณ", en: "Add your role" },
-    tags: { th: ["Object Detection", "การตรวจจับใบหน้า"], en: ["Object Detection", "Facial detection"] },
-    caseStudy: {
-      problem: {
-        th: "ต้องการแสดงผลการตรวจจับใบหน้าเบื้องต้นในโครงการคัดกรอง",
-        en: "The project needed to present preliminary facial-detection results for a screening concept.",
-      },
-      solution: {
-        th: "ใช้ Object Detection เพื่อตรวจจับใบหน้าและแสดงผลเบื้องต้น",
-        en: "Used object detection to identify faces and display preliminary results.",
-      },
-      highlights: {
-        th: ["ใช้ Object Detection", "เป็นผลเบื้องต้น ไม่ใช่การวินิจฉัยทางการแพทย์"],
-        en: ["Uses object detection", "Provides preliminary output, not a medical diagnosis"],
-      },
-    },
-    links: { github: null, demo: null },
-    imageUrl: objectImg,
-  },
-  {
-    id: "eff-prediction",
-    category: "project",
-    title: { th: "EFF Prediction", en: "EFF Prediction" },
-    period: { th: "เพิ่มช่วงเวลา", en: "Add dates" },
-    description: {
-      th: "ใช้โมเดล Machine Learning ประเมินปริมาณน้ำตาลในอ้อยและประสิทธิภาพการทำงานในโรงงาน",
-      en: "Measuring sugarcane sugar content and factory worker efficiency using a machine learning model.",
-    },
-    role: { th: "เพิ่มบทบาทของคุณ", en: "Add your role" },
-    tags: { th: ["Machine Learning", "อ้อย", "ประสิทธิภาพโรงงาน"], en: ["Machine Learning", "Sugarcane", "Factory efficiency"] },
-    caseStudy: {
-      problem: {
-        th: "โครงการต้องการประเมินทั้งปริมาณน้ำตาลในอ้อยและประสิทธิภาพการทำงาน",
-        en: "The project aims to assess sugar content in sugarcane and factory worker efficiency.",
-      },
-      solution: {
-        th: "ใช้โมเดล Machine Learning เพื่อช่วยวิเคราะห์ตัวชี้วัดทั้งสองด้าน",
-        en: "Applied a machine learning model to analyze both measures.",
-      },
-      highlights: {
-        th: ["วิเคราะห์ปริมาณน้ำตาลในอ้อย", "ประเมินประสิทธิภาพการทำงานในโรงงาน"],
-        en: ["Analyzes sugar content in sugarcane", "Assesses factory work efficiency"],
-      },
-    },
-    links: { github: null, demo: null },
-    imageUrl: misImg,
-  },
-  {
     id: "executive-decision-dashboard",
     category: "project",
+    timelineYear: "2025",
     title: { th: "Executive Decision-Support Dashboard", en: "Executive Decision-Support Dashboard Project" },
-    period: { th: "เพิ่มช่วงเวลา", en: "Add dates" },
+    period: { th: "2025", en: "2025" },
     description: {
       th: "ออกแบบ Medallion data pipeline และ Star Schema ก่อนพัฒนา dashboard BI บนเว็บเพื่อสื่อสารตัวชี้วัดให้ผู้บริหาร",
       en: "Designed a Medallion data pipeline and Star Schema, then built web-based BI dashboards to communicate metrics for executive decisions.",
@@ -406,8 +359,9 @@ export const projectsData: WorkProjectItem[] = [
   {
     id: "candlestick-pattern-detection",
     category: "project",
+    timelineYear: "2025",
     title: { th: "Candlestick Pattern Detection", en: "Candlestick Pattern Detection" },
-    period: { th: "เพิ่มช่วงเวลา", en: "Add dates" },
+    period: { th: "2025", en: "2025" },
     description: {
       th: "สร้าง Vision Transformer ด้วย PyTorch และ pipeline แปลงข้อมูล OHLC time series เป็นภาพกราฟเพื่อจำแนกรูปแบบแท่งเทียน",
       en: "Built a Vision Transformer in PyTorch and a pipeline that converts OHLC time-series data into chart images to classify candlestick patterns.",
@@ -439,4 +393,8 @@ export const projectsData: WorkProjectItem[] = [
   },
 ];
 
-export const workAndProjectsData = [...workExperienceData, ...projectsData];
+export const workAndProjectsData = [...workExperienceData, ...projectsData].sort((first, second) => {
+  const firstRank = first.timelineYear === null ? timelineYears.length : timelineYears.indexOf(first.timelineYear);
+  const secondRank = second.timelineYear === null ? timelineYears.length : timelineYears.indexOf(second.timelineYear);
+  return firstRank - secondRank;
+});
